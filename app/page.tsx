@@ -10,7 +10,6 @@ const ACCENT_HEX: Record<Accent, string> = {
   gold: "#ECB159",
 };
 
-
 const CAPABILITIES = [
   { n: "01", title: "Autonomous Agents", line: "Multi-step systems that plan, call tools, and verify their own output.", metric: "Sub-200ms", label: "Tool calls", stack: "Claude · LangGraph" },
   { n: "02", title: "Conversational AI", line: "Grounded multi-turn assistants, trained on your data and evaluated on your metrics.", metric: "<150ms", label: "P95 latency", stack: "GPT-4 · Claude" },
@@ -22,7 +21,6 @@ const CAPABILITIES = [
   { n: "08", title: "Custom Builds", line: "Bespoke architectures, fine-tunes, and proprietary pipelines.", metric: "95%+", label: "CSAT", stack: "6–12 wk · 30-day handover" },
 ];
 
-
 const WORK = [
   { n: "01", title: "Wellbeing Wizard", domain: "EdTech", metric: "120K", label: "active users", status: "Live · v3" },
   { n: "02", title: "Public Affairs Intelligence Platform", domain: "GovTech", metric: "2.4M", label: "docs indexed", status: "Live · v2" },
@@ -31,13 +29,11 @@ const WORK = [
   { n: "05", title: "iSMS · Report Hub", domain: "Education", metric: "30", label: "field types", status: "4 AI subsystems" },
 ];
 
-
 const ENGAGE = [
   { name: "Discovery sprint", time: "2 weeks", line: "Fixed price, a working prototype, and a scoped plan." },
   { name: "Fixed-scope build", time: "6–12 weeks", line: "A production system, with weekly demos and weekly invoices." },
   { name: "Retained pod", time: "Ongoing", line: "1–3 days a week of senior AI engineering." },
 ];
-
 
 const NAV: { label: string; href: string; chevron?: boolean }[] = [
   { label: "Capabilities", href: "#capabilities" },
@@ -47,7 +43,6 @@ const NAV: { label: string; href: string; chevron?: boolean }[] = [
   { label: "FAQ", href: "#footer" },
   { label: "Join us", href: "#footer", chevron: true },
 ];
-
 
 function Chevron() {
   return (
@@ -78,7 +73,6 @@ function Mark() {
     </span>
   );
 }
-
 
 function HashDoodle({ className = "" }: { className?: string }) {
   return (
@@ -131,7 +125,6 @@ function TitleSwoosh({ className = "" }: { className?: string }) {
   );
 }
 
-
 function BoltIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -157,7 +150,6 @@ function LayersIcon() {
     </svg>
   );
 }
-
 
 
 
@@ -224,7 +216,6 @@ export default function Page() {
       </header>
 
       <main id="top">
-
         {/* HERO: full-bleed loud */}
         <section className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[172px] sm:pt-[188px] lg:pt-[196px] text-[#050B09]">
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -251,7 +242,6 @@ export default function Page() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20">
-
             {/* Headline with chunky # doodle, 3 radiance burst rays, and dynamic swoosh */}
             <div className="relative inline-block">
               {/* # Doodle */}
@@ -301,7 +291,6 @@ export default function Page() {
             </div>
           </div>
 
-
           {/* Frosted Glass Floating Stats Bar */}
           <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20 pb-8 sm:pb-10">
             <div className="rounded-[24px] sm:rounded-[28px] bg-[rgba(253,253,248,0.22)] backdrop-blur-md border border-[rgba(253,253,248,0.35)] shadow-xl shadow-[#050B09]/5 p-4 sm:p-6 lg:p-7">
@@ -349,7 +338,6 @@ export default function Page() {
           </div>
         </section>
 
-
         {/* CAPABILITIES: dark */}
         <section id="capabilities" className="bg-[#050B09] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
@@ -385,7 +373,6 @@ export default function Page() {
           </div>
         </section>
 
-
         {/* WORK: paper */}
         <section id="work" className="on-paper bg-[#FDFDF8] py-16 sm:py-20 lg:py-24 text-[#050B09]">
           <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
@@ -420,7 +407,6 @@ export default function Page() {
           </div>
         </section>
 
-
         {/* ENGAGE: forest */}
         <section id="engage" className="bg-[#0D3B2E] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
@@ -452,7 +438,6 @@ export default function Page() {
           </div>
         </section>
 
-
         {/* CTA: full-bleed loud */}
         <section id="cta" className="on-loud bg-[var(--accent-loud)] py-16 sm:py-20 lg:py-24 text-[#050B09]">
           <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
@@ -475,8 +460,61 @@ export default function Page() {
         </section>
       </main>
 
+      {/* FOOTER */}
+      <footer id="footer" className="overflow-hidden bg-[#050B09] pt-14 sm:pt-16">
+        <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[rgba(253,253,248,0.14)] pb-14 lg:grid-cols-4">
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Studio</h3>
+              <p className="mt-3 text-[16px] leading-[1.5]">Lahore, Punjab, Pakistan</p>
+              <a href="tel:+923045480586" className="font-mono-x mt-1 inline-block text-[14px] text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+                +92 304 548 0586
+              </a>
+            </div>
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Office</h3>
+              <p className="mt-3 text-[16px] leading-[1.5]">30 N Gould St #34523, Sheridan, WY 82801</p>
+              <a href="tel:+13070000000" className="font-mono-x mt-1 inline-block text-[14px] text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+                +1 (307) 000-0000
+              </a>
+            </div>
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Hours</h3>
+              <p className="mt-3 text-[16px] leading-[1.5]">Mon–Fri · 10:00a–7:00p PKT</p>
+              <p className="mt-1 text-[14px] text-[#94A39C]">Reply within 24 hours</p>
+            </div>
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Write to us</h3>
+              <a
+                href="mailto:work.jawwadhussain@gmail.com"
+                className="mt-3 inline-block text-[16px] break-all underline decoration-[var(--accent-loud)] decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-loud)]"
+              >
+                work.jawwadhussain@gmail.com
+              </a>
+            </div>
+          </div>
 
-      </main>
+          <div className="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
+              {["Capabilities", "Work", "Engagement", "FAQ", "Contact"].map((l) => (
+                <a key={l} href={l === "Work" ? "#work" : l === "Capabilities" ? "#capabilities" : l === "Engagement" ? "#engage" : "#cta"} className="inline-flex h-8 items-center text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+                  {l}
+                </a>
+              ))}
+            </nav>
+            <p className="max-w-[56ch] text-[13px] leading-[1.5] text-[#94A39C]">
+              Every engagement is under mutual NDA. Code, weights, and model artifacts are work-for-hire, owned by you.
+            </p>
+          </div>
+        </div>
+
+        {/* Giant wordmark */}
+        <div className="select-none overflow-hidden px-4 pt-6 pb-8 sm:pt-8 sm:pb-12" aria-hidden="true">
+          <div className="font-head mx-auto max-w-[1240px] text-center text-[clamp(3.5rem,11.5vw,13rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-[var(--accent-loud)]">
+            Spiral Lab
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

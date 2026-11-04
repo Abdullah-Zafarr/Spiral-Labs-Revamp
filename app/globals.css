@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  /* Loud color: Neon Jade #60FD60 | Yellow Punk #CEF302 | Sunglow Gold #ECB159 */
+  /* Loud color. Switch with the toggle in the nav, or set it here:
+     Neon Jade #60FD60 | Yellow Punk #CEF302 | Sunglow Gold #ECB159 */
   --accent-loud: #60FD60;
 
   /* Quiet 1: deep canvas */
@@ -27,6 +28,64 @@
 
 * { box-sizing: border-box; }
 
+/* Thick bold black custom scrollbar */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+  border-left: 1px solid rgba(253, 253, 248, 0.12);
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: #263830;
+  border: 2.5px solid var(--bg-void);
+  border-radius: 6px;
+  transition: background-color 150ms var(--ease);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: #3B5347;
+}
+
+html::-webkit-scrollbar-thumb:active,
+body::-webkit-scrollbar-thumb:active,
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-loud);
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+::-webkit-scrollbar-corner {
+  background: var(--bg-void);
+}
+
+html::-webkit-scrollbar-button,
+body::-webkit-scrollbar-button,
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Fallback for Firefox and browsers without WebKit scrollbar support */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: #263830 #050B09;
+  }
+}
+
 html {
   background: var(--bg-void);
   color: var(--paper);
@@ -37,6 +96,44 @@ html {
 
 body { margin: 0; }
 
+.font-head { font-family: var(--font-head); }
+.font-mono-x { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.pop {
+  color: var(--accent-loud);
+  transition: color 220ms var(--ease);
+}
+
+/* Interactive surfaces fill with the loud color on hover */
+.fill-hover {
+  background-color: transparent;
+  color: inherit;
+  transition: background-color 220ms var(--ease), color 220ms var(--ease);
+}
+.fill-hover:hover,
+.fill-hover:focus-within,
+.fill-hover:active {
+  background-color: var(--accent-loud);
+  color: var(--ink);
+}
+.fill-hover:hover .muted,
+.fill-hover:focus-within .muted,
+.fill-hover:active .muted { color: rgba(5, 11, 9, 0.72); }
+.fill-hover:hover .pop,
+.fill-hover:focus-within .pop,
+.fill-hover:active .pop { color: var(--ink) !important; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-loud);
+  outline-offset: 2px;
+}
+.on-loud a:focus-visible,
+.on-loud button:focus-visible,
+.on-paper a:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* Exposed grid over the hero */
 .grid-lines {
   background-image:
@@ -45,4 +142,12 @@ body { margin: 0; }
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
