@@ -96,6 +96,11 @@ html {
 
 body { margin: 0; }
 
+.hero-viewport {
+  min-height: calc(100vh / 0.9);
+  min-height: calc(100dvh / 0.9);
+}
+
 .font-head { font-family: var(--font-head); }
 .font-mono-x { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
