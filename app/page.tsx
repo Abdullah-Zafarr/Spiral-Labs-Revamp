@@ -23,6 +23,15 @@ const CAPABILITIES = [
 ];
 
 
+const WORK = [
+  { n: "01", title: "Wellbeing Wizard", domain: "EdTech", metric: "120K", label: "active users", status: "Live · v3" },
+  { n: "02", title: "Public Affairs Intelligence Platform", domain: "GovTech", metric: "2.4M", label: "docs indexed", status: "Live · v2" },
+  { n: "03", title: "Healthcare Systems of Patient Flow", domain: "Healthcare", metric: "Real-time", label: "event delivery", status: "Live" },
+  { n: "04", title: "Hoopoe", domain: "Books & Community", metric: "140+", label: "API endpoints", status: "Web + Native" },
+  { n: "05", title: "iSMS · Report Hub", domain: "Education", metric: "30", label: "field types", status: "4 AI subsystems" },
+];
+
+
 const NAV: { label: string; href: string; chevron?: boolean }[] = [
   { label: "Capabilities", href: "#capabilities" },
   { label: "Work", href: "#work" },
@@ -363,6 +372,41 @@ export default function Page() {
                       {c.stack}
                     </div>
                   </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+        {/* WORK: paper */}
+        <section id="work" className="on-paper bg-[#FDFDF8] py-16 sm:py-20 lg:py-24 text-[#050B09]">
+          <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+            <h2 className="font-head text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+              Selected work
+            </h2>
+            <p className="mt-3 text-[16px] text-[#050B09]/70">Live in production. Metrics shared under NDA.</p>
+
+            <div className="mt-10 border-t border-[#050B09]/80">
+              {WORK.map((w) => (
+                <article
+                  key={w.n}
+                  className="fill-hover grid grid-cols-1 items-center gap-3 border-b border-[#050B09]/20 px-2 py-6 sm:px-4 lg:grid-cols-12"
+                >
+                  <span className="font-mono-x text-[13px] text-[#050B09]/60 lg:col-span-1">{w.n}</span>
+                  <div className="lg:col-span-6">
+                    <h3 className="font-head text-[clamp(1.35rem,2.2vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.035em]">
+                      {w.title}
+                    </h3>
+                    <p className="mt-1 text-[14px] text-[#050B09]/65">{w.domain}</p>
+                  </div>
+                  <div className="lg:col-span-4">
+                    <div className="font-head text-[clamp(1.75rem,3vw,2.75rem)] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                      {w.metric}
+                    </div>
+                    <div className="mt-1 text-[13px] text-[#050B09]/65">{w.label}</div>
+                  </div>
+                  <div className="font-mono-x text-[12px] text-[#050B09]/65 lg:col-span-1 lg:text-right">{w.status}</div>
                 </article>
               ))}
             </div>
