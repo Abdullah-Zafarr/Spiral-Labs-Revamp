@@ -52,6 +52,58 @@ function Mark() {
 }
 
 
+function HashDoodle({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="14"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M42 14 C40 45, 35 75, 28 106" />
+      <path d="M84 14 C82 44, 76 76, 70 106" />
+      <path d="M14 44 C42 40, 74 36, 108 38" />
+      <path d="M10 82 C38 80, 72 75, 104 77" />
+    </svg>
+  );
+}
+
+function BurstRays({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="4"
+      strokeLinecap="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <line x1="12" y1="38" x2="6" y2="18" />
+      <line x1="24" y1="36" x2="24" y2="10" />
+      <line x1="36" y1="38" x2="42" y2="18" />
+    </svg>
+  );
+}
+
+function TitleSwoosh({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 320 28"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M2 16 C45 22, 140 23, 230 11 C265 6, 295 2, 318 1 C300 6, 230 15, 150 17 C80 19, 25 18, 2 16 Z" />
+    </svg>
+  );
+}
+
+
 export default function Page() {
   const [accent, setAccent] = useState<Accent>("jade");
   const nextAccent = () =>
