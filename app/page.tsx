@@ -453,6 +453,29 @@ export default function Page() {
         </section>
 
 
+        {/* CTA: full-bleed loud */}
+        <section id="cta" className="on-loud bg-[var(--accent-loud)] py-16 sm:py-20 lg:py-24 text-[#050B09]">
+          <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+            <h2 className="font-head max-w-[14ch] text-[clamp(2.5rem,5vw,5rem)] leading-[0.95] font-extrabold tracking-[-0.045em]">
+              Ready to scope a project?
+            </h2>
+            <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <p className="font-head max-w-[32ch] text-[clamp(1.15rem,1.75vw,1.5rem)] leading-[1.25] font-medium tracking-[-0.02em]">
+                A 45-minute call. You leave with a one-page scope, a fixed quote, and a delivery date.
+              </p>
+              <a
+                href="mailto:work.jawwadhussain@gmail.com?subject=Discovery%20call"
+                className="inline-flex h-14 w-fit items-center gap-3 rounded-full bg-[#050B09] px-9 text-[17px] font-medium text-[#FDFDF8] transition-opacity duration-150 hover:opacity-85"
+              >
+                Book a discovery call
+                <Arrow size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+
       </main>
     </div>
   );
