@@ -116,8 +116,38 @@ export default function Page() {
 
       <main id="top">
 
-        <section className="py-24 text-center">
-          <h1 className="text-4xl font-bold">Spiral Lab</h1>
+        {/* HERO: full-bleed loud */}
+        <section className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[172px] sm:pt-[188px] lg:pt-[196px] text-[#050B09]">
+          <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
+
+          {/* Top-left glowing crescent orb */}
+          <img
+            src="/hero-glow-orb.png"
+            alt=""
+            className="pointer-events-none absolute top-0 left-0 w-[240px] sm:w-[320px] mix-blend-screen opacity-90 select-none"
+            aria-hidden="true"
+          />
+
+          {/* Right-side 3D composition: 3D Tile, glowing orbital ring, orbs, sparkles & arrow */}
+          <div className="pointer-events-none absolute top-12 right-0 hidden lg:block w-[720px] xl:w-[840px] 2xl:w-[920px] h-[640px] xl:h-[720px] z-10 select-none">
+            <img
+              src="/hero-3d-tile.png"
+              alt="Spiral Lab 3D Engine"
+              className="w-full h-full object-contain object-right"
+              style={{
+                maskImage: "radial-gradient(ellipse at 65% 50%, black 60%, transparent 95%)",
+                WebkitMaskImage: "radial-gradient(ellipse at 65% 50%, black 60%, transparent 95%)",
+              }}
+            />
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20">
+
+          <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20">
+            <h1 className="font-head text-6xl font-extrabold text-[#050B09]">
+              Every system, shipped.
+            </h1>
+          </div>
         </section>
       </main>
     </div>
