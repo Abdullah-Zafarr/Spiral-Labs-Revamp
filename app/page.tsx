@@ -104,6 +104,35 @@ function TitleSwoosh({ className = "" }: { className?: string }) {
 }
 
 
+function BoltIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 2 4 14h7v8l9-12h-7V2z" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
+function LayersIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+      <polyline points="2 17 12 22 22 17" />
+      <polyline points="2 12 12 17 22 12" />
+    </svg>
+  );
+}
+
+
+
+
 export default function Page() {
   const [accent, setAccent] = useState<Accent>("jade");
   const nextAccent = () =>
@@ -245,7 +274,54 @@ export default function Page() {
           </div>
 
 
+          {/* Frosted Glass Floating Stats Bar */}
+          <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20 pb-8 sm:pb-10">
+            <div className="rounded-[24px] sm:rounded-[28px] bg-[rgba(253,253,248,0.22)] backdrop-blur-md border border-[rgba(253,253,248,0.35)] shadow-xl shadow-[#050B09]/5 p-4 sm:p-6 lg:p-7">
+              <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0">
+                {/* 99.97% uptime */}
+                <div className="flex items-center gap-4 sm:gap-5 md:pr-6">
+                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-[#050B09] text-[var(--accent-loud)] shadow-md">
+                    <BoltIcon />
+                  </div>
+                  <div>
+                    <dd className="font-head text-[clamp(1.75rem,2.5vw,2.75rem)] leading-none font-bold tracking-[-0.04em] tabular-nums text-[#050B09]">
+                      99.97%
+                    </dd>
+                    <dt className="mt-1 text-[13px] sm:text-[14px] font-medium text-[#050B09]/80">uptime</dt>
+                  </div>
+                </div>
+
+                {/* <200ms tool calls */}
+                <div className="flex items-center gap-4 sm:gap-5 md:border-l md:border-[#050B09]/15 md:px-6 lg:px-8">
+                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-[#050B09] text-[var(--accent-loud)] shadow-md">
+                    <PhoneIcon />
+                  </div>
+                  <div>
+                    <dd className="font-head text-[clamp(1.75rem,2.5vw,2.75rem)] leading-none font-bold tracking-[-0.04em] tabular-nums text-[#050B09]">
+                      &lt;200ms
+                    </dd>
+                    <dt className="mt-1 text-[13px] sm:text-[14px] font-medium text-[#050B09]/80">tool calls</dt>
+                  </div>
+                </div>
+
+                {/* 30+ systems live */}
+                <div className="flex items-center gap-4 sm:gap-5 md:border-l md:border-[#050B09]/15 md:pl-6 lg:pl-8">
+                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-full bg-[#050B09] text-[var(--accent-loud)] shadow-md">
+                    <LayersIcon />
+                  </div>
+                  <div>
+                    <dd className="font-head text-[clamp(1.75rem,2.5vw,2.75rem)] leading-none font-bold tracking-[-0.04em] tabular-nums text-[#050B09]">
+                      30+
+                    </dd>
+                    <dt className="mt-1 text-[13px] sm:text-[14px] font-medium text-[#050B09]/80">systems live</dt>
+                  </div>
+                </div>
+              </dl>
+            </div>
+          </div>
         </section>
+
+
       </main>
     </div>
   );
