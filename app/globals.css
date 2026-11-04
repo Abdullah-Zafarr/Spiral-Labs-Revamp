@@ -97,8 +97,8 @@ html {
 body { margin: 0; }
 
 .hero-viewport {
-  min-height: calc(100vh / 0.9);
-  min-height: calc(100dvh / 0.9);
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .font-head { font-family: var(--font-head); }
