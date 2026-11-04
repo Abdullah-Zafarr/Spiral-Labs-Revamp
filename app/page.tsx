@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Footer } from "@/components/Footer";
 
 type Accent = "jade" | "punk" | "gold";
 const ACCENTS: Accent[] = ["jade", "punk", "gold"];
@@ -533,7 +532,60 @@ export default function Page() {
       </main>
 
       {/* FOOTER */}
-      <Footer />
+      <footer id="footer" className="overflow-hidden bg-[#050B09] pt-14 sm:pt-16">
+        <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[rgba(253,253,248,0.14)] pb-14 lg:grid-cols-4">
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Studio</h3>
+              <p className="mt-3 text-[16px] leading-[1.5]">Lahore, Punjab, Pakistan</p>
+              <a href="tel:+923045480586" className="font-mono-x mt-1 inline-block text-[14px] text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+                +92 304 548 0586
+              </a>
+            </div>
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Office</h3>
+              <p className="mt-3 text-[16px] leading-[1.5]">30 N Gould St #34523, Sheridan, WY 82801</p>
+              <a href="tel:+13070000000" className="font-mono-x mt-1 inline-block text-[14px] text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+                +1 (307) 000-0000
+              </a>
+            </div>
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Hours</h3>
+              <p className="mt-3 text-[16px] leading-[1.5]">Mon–Fri · 10:00a–7:00p PKT</p>
+              <p className="mt-1 text-[14px] text-[#94A39C]">Reply within 24 hours</p>
+            </div>
+            <div>
+              <h3 className="text-[13px] text-[#94A39C]">Write to us</h3>
+              <a
+                href="mailto:work.jawwadhussain@gmail.com"
+                className="mt-3 inline-block text-[16px] break-all underline decoration-[var(--accent-loud)] decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-loud)]"
+              >
+                work.jawwadhussain@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
+              {["Capabilities", "Work", "Engagement", "FAQ", "Contact"].map((l) => (
+                <a key={l} href={l === "Work" ? "#work" : l === "Capabilities" ? "#capabilities" : l === "Engagement" ? "#engage" : "#cta"} className="inline-flex h-8 items-center text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+                  {l}
+                </a>
+              ))}
+            </nav>
+            <p className="max-w-[56ch] text-[13px] leading-[1.5] text-[#94A39C]">
+              Every engagement is under mutual NDA. Code, weights, and model artifacts are work-for-hire, owned by you.
+            </p>
+          </div>
+        </div>
+
+        {/* Giant wordmark */}
+        <div className="select-none overflow-hidden px-4 pt-6 pb-8 sm:pt-8 sm:pb-12" aria-hidden="true">
+          <div className="font-head mx-auto max-w-[1240px] text-center text-[clamp(3.5rem,11.5vw,13rem)] leading-[0.95] font-extrabold tracking-[-0.04em] text-[var(--accent-loud)]">
+            Spiral Lab
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
