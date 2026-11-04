@@ -32,6 +32,13 @@ const WORK = [
 ];
 
 
+const ENGAGE = [
+  { name: "Discovery sprint", time: "2 weeks", line: "Fixed price, a working prototype, and a scoped plan." },
+  { name: "Fixed-scope build", time: "6–12 weeks", line: "A production system, with weekly demos and weekly invoices." },
+  { name: "Retained pod", time: "Ongoing", line: "1–3 days a week of senior AI engineering." },
+];
+
+
 const NAV: { label: string; href: string; chevron?: boolean }[] = [
   { label: "Capabilities", href: "#capabilities" },
   { label: "Work", href: "#work" },
@@ -410,6 +417,38 @@ export default function Page() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+
+        {/* ENGAGE: forest */}
+        <section id="engage" className="bg-[#0D3B2E] py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+            <h2 className="font-head max-w-[14ch] text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+              Three ways to work together
+            </h2>
+
+            <div className="mt-12 grid grid-cols-1 border-t border-[rgba(253,253,248,0.25)] lg:grid-cols-3">
+              {ENGAGE.map((e, i) => (
+                <article
+                  key={e.name}
+                  className={`py-8 lg:py-10 ${i > 0 ? "border-t border-[rgba(253,253,248,0.25)] lg:border-t-0 lg:border-l lg:pl-10" : ""} ${i < 2 ? "lg:pr-10" : ""}`}
+                >
+                  <div
+                    className="font-head text-[clamp(2.25rem,4vw,3.75rem)] leading-none font-bold tracking-[-0.045em]"
+                    style={{ color: "var(--accent-loud)" }}
+                  >
+                    {e.time}
+                  </div>
+                  <h3 className="font-head mt-5 text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.03em]">{e.name}</h3>
+                  <p className="mt-2.5 max-w-[30ch] text-[15px] leading-[1.5] text-[#B7C7C0]">{e.line}</p>
+                </article>
+              ))}
+            </div>
+
+            <p className="font-head mt-6 border-t border-[rgba(253,253,248,0.25)] pt-5 text-[clamp(1rem,1.5vw,1.25rem)] font-medium tracking-[-0.02em]">
+              Fixed scope · fixed price · weekly invoices · no hourly billing
+            </p>
           </div>
         </section>
 
