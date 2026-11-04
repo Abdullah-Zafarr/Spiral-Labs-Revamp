@@ -11,6 +11,18 @@ const ACCENT_HEX: Record<Accent, string> = {
 };
 
 
+const CAPABILITIES = [
+  { n: "01", title: "Autonomous Agents", line: "Multi-step systems that plan, call tools, and verify their own output.", metric: "Sub-200ms", label: "Tool calls", stack: "Claude · LangGraph" },
+  { n: "02", title: "Conversational AI", line: "Grounded multi-turn assistants, trained on your data and evaluated on your metrics.", metric: "<150ms", label: "P95 latency", stack: "GPT-4 · Claude" },
+  { n: "03", title: "Predictive ML", line: "Forecasting, anomaly detection, and recommendation engines on your data.", metric: "2.3×", label: "ROI lift", stack: "PyTorch · XGBoost" },
+  { n: "04", title: "RAG & Knowledge", line: "Retrieval-augmented answers with citations and bounded hallucination.", metric: "<1.2%", label: "Hallucination", stack: "pgvector · Pinecone" },
+  { n: "05", title: "Computer Vision", line: "Detection, OCR, and classification, in the cloud or on-device.", metric: "60+ FPS", label: "Throughput", stack: "PyTorch · YOLOv8" },
+  { n: "06", title: "Evaluation Suites", line: "Benchmarks, drift monitoring, and CI/CD checks for every model you ship.", metric: "End-to-end", label: "Coverage", stack: "GitHub · GitLab" },
+  { n: "07", title: "MLOps & Infra", line: "Deploy, scale, observe. Multi-cloud, IaC-managed, with cost guardrails.", metric: "K8s · Ray", label: "Orchestration", stack: "AWS · GCP · Azure" },
+  { n: "08", title: "Custom Builds", line: "Bespoke architectures, fine-tunes, and proprietary pipelines.", metric: "95%+", label: "CSAT", stack: "6–12 wk · 30-day handover" },
+];
+
+
 const NAV: { label: string; href: string; chevron?: boolean }[] = [
   { label: "Capabilities", href: "#capabilities" },
   { label: "Work", href: "#work" },
@@ -317,6 +329,42 @@ export default function Page() {
                   </div>
                 </div>
               </dl>
+            </div>
+          </div>
+        </section>
+
+
+        {/* CAPABILITIES: dark */}
+        <section id="capabilities" className="bg-[#050B09] py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+            <h2 className="font-head max-w-[14ch] text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+              Eight disciplines<span style={{ color: "var(--accent-loud)" }}>.</span>
+            </h2>
+
+            <div className="mt-12 grid grid-cols-1 border-t border-l border-[rgba(253,253,248,0.14)] md:grid-cols-2 xl:grid-cols-4">
+              {CAPABILITIES.map((c) => (
+                <article
+                  key={c.n}
+                  className="fill-hover flex min-h-[290px] flex-col justify-between border-r border-b border-[rgba(253,253,248,0.14)] p-6"
+                >
+                  <div>
+                    <span className="font-mono-x muted text-[13px] text-[#94A39C]">{c.n}</span>
+                    <h3 className="font-head mt-4 text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.03em]">
+                      {c.title}
+                    </h3>
+                    <p className="muted mt-2.5 max-w-[30ch] text-[14px] leading-[1.5] text-[#94A39C]">{c.line}</p>
+                  </div>
+                  <div className="mt-6">
+                    <div className="pop font-head text-[clamp(1.75rem,2.5vw,2.25rem)] leading-none font-bold tracking-[-0.04em] tabular-nums">
+                      {c.metric}
+                    </div>
+                    <div className="muted mt-1.5 text-[12px] text-[#94A39C]">{c.label}</div>
+                    <div className="font-mono-x muted mt-4 border-t border-current/20 pt-2.5 text-[11px] text-[#94A39C]">
+                      {c.stack}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
