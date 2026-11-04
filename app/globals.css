@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  /* Loud color: Neon Jade #60FD60 | Yellow Punk #CEF302 | Sunglow Gold #ECB159 */
+  --accent-loud: #60FD60;
+
+  /* Quiet 1: deep canvas */
+  --bg-void: #050B09;
+  --bg-slab: #091612;
+  --bg-forest: #0D3B2E;
+  --hairline: rgba(253, 253, 248, 0.1);
+
+  /* Quiet 2: tinted off-white */
+  --paper: #FDFDF8;
+  --text-secondary: #94A39C;
+  --ink: #050B09;
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-head: var(--font-display), var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-accent="jade"] { --accent-loud: #60FD60; }
+[data-accent="punk"] { --accent-loud: #CEF302; }
+[data-accent="gold"] { --accent-loud: #ECB159; }
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg-void);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; }
