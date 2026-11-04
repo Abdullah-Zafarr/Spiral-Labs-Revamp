@@ -151,6 +151,91 @@ function LayersIcon() {
   );
 }
 
+function SparkleStar({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 0 C12 7, 17 12, 24 12 C17 12, 12 17, 12 24 C12 17, 7 12, 0 12 C7 12, 12 7, 12 0 Z" />
+    </svg>
+  );
+}
+
+function CurlyDoodleArrow({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 54 74" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M26 62 C14 52, 10 32, 22 18 C34 6, 48 16, 40 34 C34 48, 16 46, 20 60 C23 68, 34 70, 46 64" />
+      <path d="M38 52 L47 64 L34 70" />
+    </svg>
+  );
+}
+
+function Hero3DVisual() {
+  return (
+    <div className="relative pointer-events-none select-none w-[360px] h-[360px] xl:w-[420px] xl:h-[420px] flex items-center justify-center">
+      {/* Bottom right green ambient torus/sphere */}
+      <div className="absolute -bottom-8 -right-4 w-40 h-40 xl:w-48 xl:h-48 rounded-full bg-[radial-gradient(circle_at_30%_30%,#288062,#0E382A_60%,#041610)] shadow-2xl opacity-85" />
+
+      {/* 3D Tilted Metallic Lightning Tile */}
+      <div className="relative z-10 [perspective:1000px]">
+        {/* Glowing orbital ring */}
+        <svg
+          viewBox="0 0 460 460"
+          className="absolute -inset-16 w-[440px] xl:w-[500px] h-[440px] xl:h-[500px] pointer-events-none -top-10 -left-10 z-20"
+          fill="none"
+        >
+          <ellipse
+            cx="230"
+            cy="230"
+            rx="180"
+            ry="75"
+            transform="rotate(-24 230 230)"
+            stroke="var(--accent-loud)"
+            strokeWidth="5"
+            strokeLinecap="round"
+            className="opacity-95"
+          />
+        </svg>
+
+        {/* The 3D Tile */}
+        <div
+          className="relative w-56 h-56 xl:w-64 xl:h-64 rounded-[32px] xl:rounded-[38px] flex items-center justify-center"
+          style={{
+            transform: "rotateX(20deg) rotateY(-22deg) rotateZ(10deg)",
+            background: "linear-gradient(145deg, #1D5443 0%, #092B21 45%, #041611 100%)",
+            boxShadow:
+              "-18px 26px 45px rgba(0, 0, 0, 0.45), inset 2px 2px 3px rgba(255, 255, 255, 0.35), inset -3px -3px 5px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(96, 253, 96, 0.3)",
+          }}
+        >
+          <div className="absolute inset-2 rounded-[26px] xl:rounded-[32px] border border-white/10 pointer-events-none" />
+
+          {/* Lightning Bolt Emboss */}
+          <svg
+            viewBox="0 0 100 120"
+            className="w-28 h-28 xl:w-32 xl:h-32 text-[var(--accent-loud)] filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
+            fill="currentColor"
+          >
+            <path d="M58 8 L18 64 L50 64 L42 112 L82 52 L50 52 Z" />
+          </svg>
+        </div>
+      </div>
+
+      {/* Sparkle Star 1 */}
+      <div className="absolute bottom-6 left-2 z-30 text-[#050B09]">
+        <SparkleStar className="w-6 h-6 xl:w-7 xl:h-7" />
+      </div>
+
+      {/* Sparkle Star 2 */}
+      <div className="absolute top-28 -right-4 z-30 text-[#050B09]">
+        <SparkleStar className="w-6 h-6 xl:w-7 xl:h-7" />
+      </div>
+
+      {/* Curly Doodle Arrow */}
+      <div className="absolute bottom-12 -right-8 z-30 text-[#050B09] rotate-[10deg]">
+        <CurlyDoodleArrow className="w-10 h-14 xl:w-12 xl:h-16" />
+      </div>
+    </div>
+  );
+}
+
 
 
 export default function Page() {
@@ -217,28 +302,15 @@ export default function Page() {
 
       <main id="top">
         {/* HERO: full-bleed loud */}
-        <section className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[172px] sm:pt-[188px] lg:pt-[196px] text-[#050B09]">
+        <section
+          className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[140px] sm:pt-[150px] lg:pt-[160px] text-[#050B09]"
+          style={{ minHeight: "calc(100dvh / 0.9)" }}
+        >
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
 
-          {/* Top-left glowing crescent orb */}
-          <img
-            src="/hero-glow-orb.png"
-            alt=""
-            className="pointer-events-none absolute top-0 left-0 w-[240px] sm:w-[320px] mix-blend-screen opacity-90 select-none"
-            aria-hidden="true"
-          />
-
-          {/* Right-side 3D composition: 3D Tile, glowing orbital ring, orbs, sparkles & arrow */}
-          <div className="pointer-events-none absolute top-12 right-0 hidden lg:block w-[720px] xl:w-[840px] 2xl:w-[920px] h-[640px] xl:h-[720px] z-10 select-none">
-            <img
-              src="/hero-3d-tile.png"
-              alt="Spiral Lab 3D Engine"
-              className="w-full h-full object-contain object-right"
-              style={{
-                maskImage: "radial-gradient(ellipse at 65% 50%, black 60%, transparent 95%)",
-                WebkitMaskImage: "radial-gradient(ellipse at 65% 50%, black 60%, transparent 95%)",
-              }}
-            />
+          {/* Right-side 3D composition: Pure code 3D Tile, glowing orbital ring, orbs, sparkles & arrow */}
+          <div className="pointer-events-none absolute top-12 right-4 xl:right-16 hidden lg:flex items-center justify-center z-10 select-none">
+            <Hero3DVisual />
           </div>
 
           <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20">
