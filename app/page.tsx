@@ -303,13 +303,13 @@ export default function Page() {
       <main id="top">
         {/* HERO: full-bleed loud */}
         <section
-          className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[140px] sm:pt-[150px] lg:pt-[160px] text-[#050B09]"
-          style={{ minHeight: "calc(100dvh / 0.9)" }}
+          className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[156px] sm:pt-[168px] lg:pt-[176px] text-[#050B09]"
+          style={{ minHeight: "100dvh" }}
         >
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
 
           {/* Right-side 3D composition: Pure code 3D Tile, glowing orbital ring, orbs, sparkles & arrow */}
-          <div className="pointer-events-none absolute top-12 right-4 xl:right-16 hidden lg:flex items-center justify-center z-10 select-none">
+          <div className="pointer-events-none absolute top-20 right-4 xl:right-16 hidden lg:flex items-center justify-center z-10 select-none">
             <Hero3DVisual />
           </div>
 
@@ -349,7 +349,6 @@ export default function Page() {
                   href="#cta"
                   className="inline-flex h-14 items-center gap-2.5 rounded-full bg-[#050B09] px-8 text-[16px] sm:text-[17px] font-medium text-[#FDFDF8] transition-opacity duration-150 hover:opacity-85 shadow-lg shadow-[#050B09]/20"
                 >
-                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#60FD60] shadow-[0_0_8px_#60FD60]" />
                   Book a call
                   <Arrow size={18} />
                 </a>
