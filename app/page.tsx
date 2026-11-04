@@ -195,11 +195,56 @@ export default function Page() {
 
           <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20">
 
-          <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-20">
-            <h1 className="font-head text-6xl font-extrabold text-[#050B09]">
-              Every system, shipped.
-            </h1>
+            {/* Headline with chunky # doodle, 3 radiance burst rays, and dynamic swoosh */}
+            <div className="relative inline-block">
+              {/* # Doodle */}
+              <HashDoodle className="pointer-events-none absolute -top-8 -left-6 sm:-top-10 sm:-left-10 lg:-top-14 lg:-left-14 w-12 h-12 sm:w-16 sm:h-16 lg:w-22 lg:h-22 -rotate-12 text-[#050B09]" />
+
+              <h1 className="font-head text-[clamp(3.75rem,8.5vw,8.5rem)] leading-[0.88] font-extrabold tracking-[-0.05em] text-[#050B09]">
+                Every{" "}
+                <span className="relative inline-block">
+                  system,
+                  {/* 3 Radiance Burst Rays above 'system,' */}
+                  <BurstRays className="pointer-events-none absolute -top-6 sm:-top-8 lg:-top-10 right-0 sm:right-1 w-7 h-7 sm:w-9 sm:h-9 lg:w-11 lg:h-11 text-[#050B09]" />
+                  {/* Dynamic tapered swoosh under 'system,' */}
+                  <TitleSwoosh className="pointer-events-none absolute -bottom-3 sm:-bottom-4 lg:-bottom-5 left-1 sm:left-3 w-40 sm:w-60 lg:w-80 h-5 sm:h-7 text-[#050B09]" />
+                </span>
+                <br />
+                shipped.
+              </h1>
+            </div>
+
+            {/* Subtitle with [AI,] pill badge */}
+            <div className="mt-8 sm:mt-10 max-w-xl">
+              <p className="font-head text-[clamp(1.2rem,1.8vw,1.65rem)] leading-[1.25] font-medium tracking-[-0.02em] text-[#050B09]">
+                Production{" "}
+                <span className="inline-block rounded-md bg-[#050B09]/15 px-2 py-0.5 font-bold text-[#050B09]">
+                  AI,
+                </span>{" "}
+                built and kept live.
+              </p>
+
+              {/* CTAs: Book a call with live dot + See capabilities */}
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#cta"
+                  className="inline-flex h-14 items-center gap-2.5 rounded-full bg-[#050B09] px-8 text-[16px] sm:text-[17px] font-medium text-[#FDFDF8] transition-opacity duration-150 hover:opacity-85 shadow-lg shadow-[#050B09]/20"
+                >
+                  <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#60FD60] shadow-[0_0_8px_#60FD60]" />
+                  Book a call
+                  <Arrow size={18} />
+                </a>
+                <a
+                  href="#capabilities"
+                  className="inline-flex h-14 items-center rounded-full border border-[#050B09] px-8 text-[16px] sm:text-[17px] font-medium text-[#050B09] transition-colors duration-150 hover:bg-[#050B09] hover:text-[#FDFDF8]"
+                >
+                  See capabilities
+                </a>
+              </div>
+            </div>
           </div>
+
+
         </section>
       </main>
     </div>
