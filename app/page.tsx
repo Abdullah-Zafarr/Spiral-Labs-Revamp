@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CapabilityDiagram, CARD_STYLES } from "@/components/CapabilityDiagram";
 import dynamic from "next/dynamic";
 
 const ThreeHeroCanvas = dynamic(() => import("@/components/ThreeHeroCanvas"), {
@@ -12,14 +13,14 @@ const ThreeHeroCanvas = dynamic(() => import("@/components/ThreeHeroCanvas"), {
 });
 
 const CAPABILITIES = [
-  { n: "01", title: "Autonomous Agents", line: "Multi-step systems that plan, call tools, and verify their own output", metric: "Sub-200ms", label: "Tool calls", stack: "Claude, LangGraph" },
-  { n: "02", title: "Conversational AI", line: "Grounded multi-turn assistants, trained on your data and evaluated on your metrics", metric: "<150ms", label: "P95 latency", stack: "GPT-4, Claude" },
-  { n: "03", title: "Predictive ML", line: "Forecasting, anomaly detection, and recommendation engines on your data", metric: "2.3×", label: "ROI lift", stack: "PyTorch, XGBoost" },
-  { n: "04", title: "RAG & Knowledge", line: "Retrieval-augmented answers with citations and bounded hallucination", metric: "<1.2%", label: "Hallucination", stack: "pgvector, Pinecone" },
-  { n: "05", title: "Computer Vision", line: "Detection, OCR, and classification, in the cloud or on-device", metric: "60+ FPS", label: "Throughput", stack: "PyTorch, YOLOv8" },
-  { n: "06", title: "Evaluation Suites", line: "Benchmarks, drift monitoring, and CI/CD checks for every model you ship", metric: "End to end", label: "Coverage", stack: "GitHub, GitLab" },
-  { n: "07", title: "MLOps & Infra", line: "Deploy, scale, observe. Multi-cloud, IaC-managed, with cost guardrails", metric: "K8s, Ray", label: "Orchestration", stack: "AWS, GCP, Azure" },
-  { n: "08", title: "Custom Builds", line: "Bespoke architectures, fine-tunes, and proprietary pipelines", metric: "95%+", label: "CSAT", stack: "6 to 12 wk, 30 day handover" },
+  { n: "01", title: "Autonomous Agents", line: "Plans, acts, verifies", stack: "Claude, LangGraph", stats: [["Sub-200ms", "Tool calls"], ["94.7%", "Task success"]] },
+  { n: "02", title: "Conversational AI", line: "Grounded in your data", stack: "GPT-4, Claude", stats: [["<150ms", "P95 latency"], ["96.2%", "Intent"]] },
+  { n: "03", title: "Predictive ML", line: "Forecasts and anomalies", stack: "PyTorch, XGBoost", stats: [["42%", "MAE reduction"], ["1M/day", "Events"]] },
+  { n: "04", title: "RAG & Knowledge", line: "Answers with citations", stack: "pgvector, Pinecone", stats: [["97.1%", "Recall@10"], ["<1.2%", "Hallucination"]] },
+  { n: "05", title: "Computer Vision", line: "Detection and OCR", stack: "PyTorch, YOLOv8", stats: [["91.8%", "mAP@50"], ["60+ FPS", "Throughput"]] },
+  { n: "06", title: "Evaluation Suites", line: "Drift and CI checks", stack: "GitHub, GitLab", stats: [["End to end", "Coverage"], ["Auto-alerted", "Drift"]] },
+  { n: "07", title: "MLOps & Infra", line: "Multi-cloud with guardrails", stack: "AWS, GCP, Azure", stats: [["K8s, Ray", "Orchestration"], ["Terraform", "IaC"]] },
+  { n: "08", title: "Custom Builds", line: "Bespoke pipelines", stack: "Workshopped scope", stats: [["6 to 12 wk", "Timeline"], ["30 day", "Handover"]] },
 ];
 
 const WORK = [
@@ -145,6 +146,8 @@ function Hero3DVisual() {
 }
 
 export default function Page() {
+  const [showAll, setShowAll] = React.useState(false);
+  const visibleCaps = showAll ? CAPABILITIES : CAPABILITIES.slice(0, 4);
   return (
     <>
       <Header />
@@ -214,7 +217,7 @@ export default function Page() {
           </div>
 
           {/* Frosted Glass Floating Stats Bar */}
-          <div className="reveal reveal--up delay-3 relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-30 mt-auto pt-2 sm:pt-4 pb-10 sm:pb-12 lg:pb-14">
+          <div className="reveal reveal--up delay-3 relative mx-auto w-full max-w-[1440px] px-6 lg:px-10 z-30 mt-auto pt-2 sm:pt-4 pb-20 sm:pb-24 lg:pb-[96px]">
             <div className="rounded-[24px] sm:rounded-[28px] bg-[rgba(253,253,248,0.22)] backdrop-blur-md border border-[rgba(253,253,248,0.35)] shadow-xl shadow-[#050B09]/5 p-4 sm:p-6 lg:p-7 transition-transform duration-500 ease-out hover:-translate-y-0.5">
               <dl className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0">
                 {/* 99.97% uptime */}
@@ -261,44 +264,64 @@ export default function Page() {
         </section>
 
         {/* CAPABILITIES: dark */}
-        <section id="capabilities" className="bg-[#050B09] py-16 sm:py-20 lg:py-24">
+        <section id="capabilities" className="relative z-10 -mt-10 rounded-t-[40px] bg-[#050B09] pt-14 pb-12 sm:pt-16 sm:pb-14 lg:pt-16 lg:pb-16">
           <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
-            <h2 className="reveal reveal--rise font-head max-w-[14ch] text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
-              Eight disciplines
-            </h2>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="reveal reveal--rise font-head max-w-[14ch] text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+                Eight disciplines
+              </h2>
+              <Link
+                href="/services"
+                className="reveal reveal--up delay-1 group inline-flex items-center gap-2 border-b border-[rgba(253,253,248,0.3)] pb-1 text-[15px] font-medium text-[#FDFDF8] transition-colors duration-200 hover:border-[var(--accent-loud)] hover:text-[var(--accent-loud)]"
+              >
+                See the full catalog
+                <Arrow size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
 
-            <div className="mt-12 grid grid-cols-1 border-t border-l border-[rgba(253,253,248,0.14)] md:grid-cols-2 xl:grid-cols-4">
-              {CAPABILITIES.map((c, idx) => (
-                <article
-                  key={c.n}
-                  className={`reveal reveal--up scan delay-${(idx % 4) + 1} fill-hover group flex min-h-[290px] flex-col justify-between border-r border-b border-[rgba(253,253,248,0.14)] p-6`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-x muted text-[13px] text-[#94A39C]">{c.n}</span>
-                      <Arrow
-                        size={15}
-                        className="opacity-0 -translate-x-2 transition-all duration-250 group-hover:opacity-100 group-hover:translate-x-0"
-                      />
+            <div className="mt-10 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {visibleCaps.map((c, idx) => {
+                const s = CARD_STYLES[idx];
+                const [value, label] = c.stats[0];
+                return (
+                  <Link
+                    href="/services"
+                    key={c.n}
+                    style={{ backgroundColor: s.bg, color: s.ink, ["--card-bg" as string]: s.bg }}
+                    className={`cap-card ${idx < 4 ? `reveal reveal--up delay-${idx + 1}` : `cap-in is-visible`} group relative flex min-h-[304px] flex-col rounded-[20px] p-5 ${
+                      s.hairline ? "border border-[rgba(253,253,248,0.14)]" : ""
+                    } ${idx % 2 === 1 ? "xl:mt-8" : ""}`}
+                  >
+                    <Arrow size={16} className="absolute top-5 right-5 opacity-60 transition-transform duration-200 group-hover:translate-x-1" />
+                    <div className="flex h-[112px] items-center justify-start">
+                      <CapabilityDiagram index={idx} />
                     </div>
-                    <h3 className="font-head mt-4 text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.03em]">
-                      {c.title}
-                    </h3>
-                    <p className="muted mt-2.5 max-w-[30ch] text-[14px] leading-[1.5] text-[#94A39C] transition-colors duration-200">
-                      {c.line}
-                    </p>
-                  </div>
-                  <div className="mt-6">
-                    <div className="pop font-head text-[clamp(1.75rem,2.5vw,2.25rem)] leading-none font-bold tracking-[-0.04em] tabular-nums group-hover:translate-x-1">
-                      {c.metric}
+                    <div className="mt-auto pt-5">
+                      <h3 className="font-head text-[1.5rem] leading-[1.1] font-semibold tracking-[-0.03em]">{c.title}</h3>
+                      <p className="mt-1.5 text-[14px] leading-[1.4] opacity-70">{c.line}</p>
+                      <div className="mt-4 flex items-baseline gap-2 border-t border-current/15 pt-3">
+                        <span className="font-head text-[1.5rem] leading-none font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
+                        <span className="text-[12px] opacity-65">{label}</span>
+                      </div>
                     </div>
-                    <div className="muted mt-1.5 text-[12px] text-[#94A39C]">{c.label}</div>
-                    <div className="font-mono-x muted mt-4 border-t border-current/20 pt-2.5 text-[11px] text-[#94A39C]">
-                      {c.stack}
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                aria-expanded={showAll}
+                style={{ fontFamily: "var(--font-sans)", letterSpacing: "normal" }}
+                className="inline-flex h-12 items-center gap-2.5 rounded-full border border-[rgba(253,253,248,0.3)] px-7 text-[15px] font-medium text-[#FDFDF8] transition-colors duration-200 hover:bg-[#FDFDF8] hover:text-[#050B09]"
+              >
+                {showAll ? "Show fewer" : "View all eight"}
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" className={showAll ? "rotate-180" : ""}>
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             </div>
           </div>
         </section>
