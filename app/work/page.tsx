@@ -5,12 +5,29 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import BuiltWithSection from "@/components/BuiltWithSection";
-import { WorkDiagram, CARD_STYLES } from "@/components/CapabilityDiagram";
 
-function Arrow({ size = 16, className = "" }: { size?: number; className?: string }) {
+function Arrow({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function LoopArrowTop({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 110 130"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`draw-path ${className}`}
+      aria-hidden="true"
+    >
+      <path d="M75 18 C30 8, 12 40, 25 75 C35 105, 82 105, 85 65 C88 28, 45 42, 38 68 C35 80, 42 100, 52 118" />
+      <path d="M40 106 L52 118 L64 104" />
     </svg>
   );
 }
@@ -25,8 +42,8 @@ const CASE_STUDIES = [
     status: "Live, v3",
     description:
       "Adaptive multi-agent tutoring pipeline delivering personalized curriculum paths with bounded hallucination and real-time student evaluation.",
-    stack: "Python · LangGraph · React · FastAPI · PostgreSQL",
-    highlights: ["Sub-200ms tool response", "99.98% uptime · 12 terms", "SOC 2 Type II"],
+    stack: "Python, LangGraph, React, FastAPI, PostgreSQL",
+    highlights: ["Sub-200ms tool response time", "99.98% uptime across 12 academic terms", "SOC 2 Type II compliant"],
   },
   {
     num: "02",
@@ -37,8 +54,8 @@ const CASE_STUDIES = [
     status: "Live, v2",
     description:
       "Large-scale semantic search, entity linking, and automated policy extraction engine tracking municipal and federal legislative changes.",
-    stack: "PyTorch · pgvector · TypeScript · Next.js · AWS",
-    highlights: ["<1.2% retrieval hallucination", "Automated daily ingestion", "Role-based access"],
+    stack: "PyTorch, pgvector, TypeScript, Next.js, AWS",
+    highlights: ["<1.2% hallucination rate on retrieval", "Automated daily ingestion pipelines", "Role-based classification"],
   },
   {
     num: "03",
@@ -49,8 +66,8 @@ const CASE_STUDIES = [
     status: "Live",
     description:
       "Sub-second patient routing telemetry and bed availability forecasting for multi-hospital networks with strict HIPAA compliance.",
-    stack: "Go · Docker · AWS · Node.js · WebSockets",
-    highlights: ["HIPAA & BAA signed", "Zero third-party data egress", "Continuous drift alerts"],
+    stack: "Go, Docker, AWS, Node.js, WebSockets",
+    highlights: ["HIPAA and BAA signed environment", "Zero data egress to third-party APIs", "Continuous drift monitoring"],
   },
   {
     num: "04",
@@ -61,8 +78,8 @@ const CASE_STUDIES = [
     status: "Web and Native",
     description:
       "Global literary discovery engine, social graph, and intelligent reading assistant operating concurrently across web and native mobile clients.",
-    stack: "Swift · Next.js · Python · Redis · AWS",
-    highlights: ["On-device CoreML inference", "Multi-region sync", "Streaming responses"],
+    stack: "Swift, Next.js, Python, Redis, AWS",
+    highlights: ["On-device CoreML offline inferencing", "Multi-region synchronization", "Low-latency streaming responses"],
   },
   {
     num: "05",
@@ -73,8 +90,8 @@ const CASE_STUDIES = [
     status: "4 AI subsystems",
     description:
       "Automated assessment generation, OCR transcript parsing, and longitudinal student progress benchmarking across institutional districts.",
-    stack: "TensorFlow · Python · React · Docker · GCP",
-    highlights: ["Automated grading validation", "Batch OCR processing", "Compliance runbooks"],
+    stack: "TensorFlow, Python, React, Docker, GCP",
+    highlights: ["Automated grading validation", "Batch OCR document processing", "Export-ready compliance runbooks"],
   },
 ];
 
@@ -84,202 +101,168 @@ export default function WorkPage() {
       <Header />
 
       <main id="top">
-        {/* HERO: full-bleed loud banner */}
-        <section className="on-loud relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[140px] sm:pt-[152px] lg:pt-[164px] text-[#050B09] transition-colors duration-300">
+        {/* HERO: full-bleed signature loud banner */}
+        <section className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[140px] sm:pt-[152px] lg:pt-[164px] text-[#050B09] transition-colors duration-300">
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
-
+          
           <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10">
-            {/* Staggered case-study plate index */}
-            <nav aria-label="Jump to a deployment" className="absolute top-[-8px] right-10 hidden w-[clamp(440px,32vw,580px)] grid-cols-3 gap-3 lg:grid">
-              {CASE_STUDIES.map((cs, n) => {
-                const st = n === 0 ? { bg: "#050B09", ink: "#FDFDF8", hairline: false } : CARD_STYLES[n];
-                return (
-                  <a
-                    key={cs.num}
-                    href={`#case-${cs.num}`}
-                    aria-label={cs.title}
-                    title={cs.title}
-                    style={{ backgroundColor: st.bg, color: st.ink, ["--card-bg" as string]: st.bg }}
-                    className={`cap-card is-visible group relative flex h-[112px] w-full items-center justify-center rounded-[16px] ${n % 2 === 1 ? "mt-4" : ""} ${
-                      st.hairline ? "border border-[rgba(253,253,248,0.14)]" : ""
-                    }`}
-                  >
-                    <span className="font-mono-x absolute top-2.5 left-3 text-[11px] opacity-60 tabular-nums">{cs.num}</span>
-                    <span className="font-mono-x absolute bottom-2.5 right-3 text-[10px] opacity-65 tabular-nums">{cs.metric}</span>
-                    <WorkDiagram index={n} height={60} center />
-                  </a>
-                );
-              })}
-              <a
-                href="#built-with"
-                aria-label="Explore stack"
-                style={{ backgroundColor: "#CEF302", color: "#050B09", ["--card-bg" as string]: "#CEF302" }}
-                className="cap-card is-visible group relative mt-4 flex h-[112px] w-full flex-col justify-between rounded-[16px] border border-[#050B09]/15 p-3.5"
-              >
-                <span className="font-mono-x text-[11px] opacity-60">Stack</span>
-                <div>
-                  <div className="font-head text-[1.35rem] leading-none font-semibold tracking-[-0.03em] tabular-nums">12+</div>
-                  <div className="mt-1 text-[11px] opacity-75">runtimes live</div>
-                </div>
-              </a>
-            </nav>
+            {/* Top-Right Loop Arrow */}
+            <div className="pointer-events-none absolute -top-4 right-8 lg:top-4 lg:right-28 hidden md:block text-[#050B09]/85 rotate-[12deg]">
+              <LoopArrowTop className="w-20 h-24 lg:w-28 lg:h-32" />
+            </div>
 
-            <h1 className="reveal-lines font-head text-[clamp(3.25rem,8.5vw,9rem)] leading-[1] font-semibold tracking-[-0.03em]">
+            <h1 className="reveal-lines font-head text-[clamp(3.5rem,10vw,11rem)] leading-[1.02] font-extrabold tracking-[-0.055em]">
               <span className="brk">Systems</span>
               <br />
               <span className="brk">shipped</span>
             </h1>
 
-            <div className="mt-10 sm:mt-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <p className="reveal reveal--up delay-1 font-head max-w-[34ch] text-[clamp(1.15rem,1.6vw,1.35rem)] leading-[1.4] font-medium text-[#050B09]/90">
+            <div className="mt-8 sm:mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="reveal reveal--up delay-1 font-head max-w-[28ch] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.15] font-medium tracking-[-0.02em]">
                 30+ production systems built, verified, and operated under real enterprise SLAs
               </p>
               <div className="reveal reveal--up delay-2 flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="btn-interactive inline-flex h-12 items-center gap-2.5 rounded-full bg-[#050B09] px-6 text-[15px] font-medium text-[#FDFDF8] hover:opacity-90"
+                  className="btn-interactive inline-flex h-14 items-center gap-2.5 rounded-full bg-[#050B09] px-8 text-[17px] font-medium text-[#FDFDF8] transition-opacity duration-200 hover:opacity-90"
                 >
                   Scope your build
-                  <Arrow size={16} />
+                  <Arrow size={18} />
                 </Link>
                 <a
-                  href="#case-studies"
-                  className="btn-interactive inline-flex h-12 items-center rounded-full border border-[#050B09] px-6 text-[15px] font-medium hover:bg-[#050B09] hover:text-[#FDFDF8]"
+                  href="#built-with"
+                  className="btn-interactive inline-flex h-14 items-center rounded-full border border-[#050B09] px-8 text-[17px] font-medium transition-colors duration-200 hover:bg-[#050B09] hover:text-[#FDFDF8]"
                 >
-                  Browse deployments
+                  Explore tech stack
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Bottom Stats Bar */}
-          <div className="reveal reveal--up delay-3 relative mt-10 sm:mt-12 border-t border-[#050B09]/20 pb-8 sm:pb-10">
+          {/* Bottom Ticker Bar */}
+          <div className="reveal reveal--up delay-3 relative mt-8 sm:mt-10 lg:mt-12 border-t border-[#050B09]/25 pb-10 sm:pb-12 lg:pb-14">
             <dl className="mx-auto grid max-w-[1440px] grid-cols-3 px-6 lg:px-10">
               {[
                 ["30+", "systems live"],
                 ["99.97%", "uptime SLA"],
                 ["<200ms", "tool call latency"],
               ].map(([v, l], i) => (
-                <div key={l} className={`py-4 sm:py-5 ${i > 0 ? "border-l border-[#050B09]/20 pl-6 sm:pl-8" : ""}`}>
-                  <dd className="font-head text-[clamp(1.5rem,3vw,2.5rem)] leading-none font-semibold tracking-[-0.03em] tabular-nums">
+                <div key={l} className={`py-4 sm:py-5 ${i > 0 ? "border-l border-[#050B09]/25 pl-5 sm:pl-8" : ""}`}>
+                  <dd className="font-head text-[clamp(1.5rem,4vw,3.5rem)] leading-none font-semibold tracking-[-0.03em] tabular-nums">
                     {v}
                   </dd>
-                  <dt className="mt-1.5 text-[13px] sm:text-[14px] text-[#050B09]/75">{l}</dt>
+                  <dt className="mt-1.5 text-[14px] font-medium text-[#050B09]/80">{l}</dt>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* VERIFIED DEPLOYMENTS LEDGER: matches /services plate rows */}
-        <section id="case-studies" className="bg-[#050B09] py-16 sm:py-20 lg:py-24">
+        {/* BUILT WITH SECTION: Architectural dark section */}
+        <div id="built-with" className="bg-[#050B09]">
+          <BuiltWithSection />
+        </div>
+
+        {/* Selected Work Production Deployments */}
+        <section id="case-studies" className="relative border-t border-[rgba(253,253,248,0.12)] bg-[#050B09] py-16 sm:py-20 lg:py-24">
           <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between pb-10">
+            <div className="reveal reveal--up flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-[rgba(253,253,248,0.12)]">
               <div>
-                <p className="font-mono-x text-[12px] text-[#94A39C]">Case studies in production</p>
-                <h2 className="font-head mt-1.5 text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#FDFDF8]">
+                <span className="font-mono-x text-[13px] text-[#94A39C]">
+                  Case studies in production
+                </span>
+                <h2 className="font-head mt-2 text-[clamp(2rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] text-[#FDFDF8]">
                   Verified production deployments
                 </h2>
               </div>
-              <p className="max-w-[42ch] text-[14px] leading-[1.5] text-[#94A39C]">
-                Operated under mutual NDA. Real uptime, measured latency, and code owned 100% by the client
+              <p className="max-w-[42ch] text-[14px] text-[#94A39C]">
+                All systems operated under mutual NDA. Real uptime, measured latency, and code owned 100% by the client
               </p>
             </div>
 
-            <div className="border-t border-[rgba(253,253,248,0.12)]">
-              {CASE_STUDIES.map((item, idx) => {
-                const st = CARD_STYLES[idx];
-                return (
-                  <article
-                    key={item.num}
-                    id={`case-${item.num}`}
-                    style={{ scrollMarginTop: 112 }}
-                    className="cap-card is-visible group grid grid-cols-1 gap-6 border-b border-[rgba(253,253,248,0.12)] py-7 sm:py-9 lg:grid-cols-12 lg:items-center lg:gap-8"
-                  >
-                    {/* Case study diagram plate */}
-                    <div
-                      className={`relative flex h-[168px] items-center justify-center rounded-[20px] lg:col-span-3 ${
-                        st.hairline ? "border border-[rgba(253,253,248,0.14)]" : ""
-                      }`}
-                      style={{ backgroundColor: st.bg, color: st.ink, ["--card-bg" as string]: st.bg }}
-                    >
-                      <span className="font-mono-x absolute top-4 left-5 text-[12px] opacity-60 tabular-nums">{item.num}</span>
-                      <span className="font-mono-x absolute top-4 right-5 text-[11px] opacity-65">{item.status}</span>
-                      <WorkDiagram index={idx} height={112} center />
+            <div className="mt-12 space-y-6">
+              {CASE_STUDIES.map((item, idx) => (
+                <article
+                  key={item.num}
+                  className={`reveal reveal--up delay-${(idx % 3) + 1} rounded-3xl border border-[rgba(253,253,248,0.12)] bg-[#0B1F19] p-6 sm:p-8 lg:p-10 transition-colors duration-200 hover:bg-[#0D2820]`}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    {/* Number, Domain & Status */}
+                    <div className="lg:col-span-3 flex flex-row lg:flex-col justify-between items-start gap-4 lg:pr-6 lg:border-r lg:border-[rgba(253,253,248,0.12)]">
+                      <div>
+                        <span className="block font-head text-[clamp(2.5rem,4vw,3.5rem)] leading-none font-semibold tracking-[-0.03em] text-[#FDFDF8] tabular-nums">
+                          {item.num}
+                        </span>
+                        <div className="mt-3 font-head text-[18px] sm:text-[20px] font-medium text-[#FDFDF8]">
+                          {item.domain}
+                        </div>
+                      </div>
+                      <div className="mt-0 lg:mt-4 inline-flex items-center rounded-full border border-[rgba(253,253,248,0.12)] bg-[#050B09] px-3.5 py-1.5 font-mono-x text-[13px] font-medium text-[#94A39C]">
+                        {item.status}
+                      </div>
                     </div>
 
-                    {/* Title, Description, Highlights & Stack */}
+                    {/* Main Content */}
                     <div className="lg:col-span-6">
-                      <p className="font-mono-x text-[12px] text-[#94A39C]">{item.domain}</p>
-                      <h3 className="font-head mt-1.5 text-[1.5rem] sm:text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.03em] text-[#FDFDF8]">
+                      <h3 className="font-head text-[clamp(1.5rem,2.5vw,2.25rem)] font-semibold tracking-[-0.03em] text-[#FDFDF8]">
                         {item.title}
                       </h3>
-                      <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.6] text-[#94A39C]">
+                      <p className="mt-3 text-[15px] leading-relaxed text-[#94A39C]">
                         {item.description}
                       </p>
-                      <div className="mt-3.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-[#FDFDF8]/85">
+
+                      {/* Highlights */}
+                      <ul className="mt-5 flex flex-wrap gap-2">
                         {item.highlights.map((h) => (
-                          <span key={h} className="inline-flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-loud)]" />
+                          <li
+                            key={h}
+                            className="rounded-full border border-[rgba(253,253,248,0.12)] bg-[#050B09] px-3.5 py-1.5 text-[13px] font-medium text-[#94A39C]"
+                          >
                             {h}
-                          </span>
+                          </li>
                         ))}
+                      </ul>
+
+                      {/* Stack */}
+                      <div className="mt-5 font-mono-x text-[13px] text-[#6B857B] border-t border-[rgba(253,253,248,0.12)] pt-3">
+                        Stack: {item.stack}
                       </div>
-                      <p className="font-mono-x mt-3 text-[12px] leading-[1.5] text-[#94A39C]/80">
-                        {item.stack}
-                      </p>
                     </div>
 
-                    {/* Primary figure + action */}
-                    <div className="flex flex-row items-end justify-between border-t border-[rgba(253,253,248,0.08)] pt-4 lg:col-span-3 lg:flex-col lg:items-end lg:justify-between lg:gap-6 lg:border-t-0 lg:pt-0">
-                      <div className="lg:text-right">
-                        <div
-                          className="font-head text-[clamp(2rem,3.2vw,3rem)] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap tabular-nums"
-                          style={{ color: "var(--accent-loud)" }}
-                        >
-                          {item.metric}
-                        </div>
-                        <div className="mt-1.5 text-[13px] text-[#94A39C]">{item.label}</div>
+                    {/* Metric Column */}
+                    <div className="lg:col-span-3 lg:text-right border-t lg:border-t-0 border-[rgba(253,253,248,0.12)] pt-4 lg:pt-0">
+                      <div className="font-head text-[clamp(2.5rem,4.5vw,3.75rem)] font-semibold tracking-[-0.03em] text-[var(--accent-loud)] leading-none tabular-nums">
+                        {item.metric}
                       </div>
-
-                      <Link
-                        href={`/contact?project=${encodeURIComponent(item.title)}`}
-                        className="inline-flex items-center gap-2 text-[14px] font-medium text-[#94A39C] transition-colors duration-150 group-hover:text-[#FDFDF8]"
-                      >
-                        Scope a similar system
-                        <Arrow size={15} className="transition-transform duration-150 group-hover:translate-x-1" />
-                      </Link>
+                      <div className="mt-2 text-[13px] font-medium text-[#94A39C] font-mono-x">
+                        {item.label}
+                      </div>
                     </div>
-                  </article>
-                );
-              })}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* BUILT WITH SECTION */}
-        <div id="built-with" className="border-t border-[rgba(253,253,248,0.12)] bg-[#050B09]">
-          <BuiltWithSection />
-        </div>
-
         {/* CTA Bar */}
-        <section className="border-t border-[rgba(253,253,248,0.12)] bg-[#050B09] py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-[1440px] px-6 lg:px-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-head text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.03em] text-[#FDFDF8]">
-                Ready to ship a production system?
-              </h2>
-              <p className="mt-3 max-w-[44ch] text-[15px] leading-[1.6] text-[#94A39C]">
-                A 45 minute discovery call. You leave with a one page scope, a fixed quote, and a delivery date
-              </p>
+        <section className="border-t border-[rgba(253,253,248,0.12)] bg-[#0B1F19] py-16 sm:py-20 lg:py-24 text-center">
+          <div className="reveal reveal--up mx-auto max-w-[800px] px-6">
+            <h2 className="font-head text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.03em] text-[#FDFDF8]">
+              Ready to ship a production system?
+            </h2>
+            <p className="mt-4 text-[16px] text-[#94A39C]">
+              A 45 minute discovery call. You leave with a one page scope, a fixed quote, and a delivery date
+            </p>
+            <div className="mt-8 flex justify-center gap-4">
+              <Link
+                href="/contact"
+                className="btn-interactive inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--accent-loud)] px-8 text-[16px] font-medium text-[#050B09] transition-opacity duration-200 hover:opacity-90"
+              >
+                Book a discovery call
+                <Arrow size={18} />
+              </Link>
             </div>
-            <Link
-              href="/contact"
-              className="btn-interactive inline-flex h-12 w-fit shrink-0 items-center gap-2.5 rounded-full bg-[var(--accent-loud)] px-7 text-[15px] font-medium text-[#050B09] hover:opacity-90"
-            >
-              Book a discovery call
-              <Arrow size={16} />
-            </Link>
           </div>
         </section>
       </main>
