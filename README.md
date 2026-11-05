@@ -1,131 +1,95 @@
+<div align="center">
+
 # Spiral Labs — AI Engineering Studio
 
-> Senior AI engineering studio. Production AI systems, shipped and kept live.
+<p align="center">
+  <strong>Senior AI systems engineering studio. Mission-critical AI systems, shipped to production and kept live under strict enterprise SLAs.</strong>
+</p>
 
-A ground-up revamp of the Spiral Labs studio digital experience, engineered with Next.js 16, React 19, and Tailwind CSS v4.
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.5-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Turbopack](https://img.shields.io/badge/Turbopack-Enabled-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://turbo.build/pack)
+[![Uptime SLA](https://img.shields.io/badge/Production%20SLA-99.97%25-60FD60?style=for-the-badge&labelColor=050B09)](https://github.com/Abdullah-Zafarr/Spiral-Labs-Revamp)
 
----
-
-## Overview
-
-Spiral Labs partners with forward-thinking enterprises to design, train, evaluate, and deploy production-grade AI systems with strict reliability, latency, and observability guarantees.
-
-This repository contains the complete frontend architecture and design system for the Spiral Labs platform revamp, emphasizing:
-- High-contrast visual hierarchy with a bespoke dark void palette (`#050B09`).
-- Dynamic interactive accent theme engine (**Neon Jade**, **Yellow Punk**, and **Sunglow Gold**).
-- Tactile physical UI interactions (floating pill header, custom WebKit scrollbars, responsive capabilities grid, and interactive `.fill-hover` cards).
-- Immersive 3D compositions with radial masking and ambient glow accents.
+</div>
 
 ---
 
-## Tech Stack
+## 📸 Visual Showcase
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router & Turbopack)
-- **Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Typography**: Inter Tight, Plus Jakarta Sans, JetBrains Mono via `next/font/google`
-- **Icons**: Custom SVG vector components & [Lucide React](https://lucide.dev/)
-- **Language**: [TypeScript 5](https://www.typescriptlang.org/)
+### 1. Landing Experience & 3D Spatial Canvas
+High-impact hero section featuring a custom Three.js WebGL canvas, exposed geometric layout grid (`.grid-lines`), floating translucent navigation, and a frosted glass proof-of-work SLA telemetry bar.
 
----
+<p align="center">
+  <img src="public/screenshots/hero-preview.png" alt="Spiral Labs Hero Experience" width="100%" />
+</p>
 
-## Key Features & Sections
+### 2. Interactive Capabilities Grid
+Modular 8-discipline engineering cards powered by dynamic SVG architecture diagrams with smooth keyframe state animations and expandable view controls.
 
-### 1. Dynamic Accent Switcher
-Switch between three distinctive visual moods with full CSS custom property propagation:
-- **Neon Jade** (`#60FD60`): High-energy studio green.
-- **Yellow Punk** (`#CEF302`): Electric industrial yellow.
-- **Sunglow Gold** (`#ECB159`): Warm editorial amber.
+<p align="center">
+  <img src="public/screenshots/capabilities-preview.png" alt="Capabilities Architecture Grid" width="100%" />
+</p>
 
-### 2. Floating Pill Navigation
-- Translucent backdrop blur with dynamic accent border transitions.
-- Interactive theme toggle pill with animated indicator.
-- Fast anchor jumping with smooth scrolling behavior.
+### 3. Services Catalog & Technical Domain Filtering
+Full-bleed catalog featuring interactive category filters (`Agents`, `NLP`, `ML`, `Vision`, `Infra`), detailed architectural specifications, and transparent engagement tiers.
 
-### 3. High-Impact Hero Section
-- Full-bleed loud canvas with exposed geometric grid overlay (`.grid-lines`).
-- 3D spatial engine composition with custom radial fade masking.
-- Hand-drawn decorative SVG flourishes (`#` doodle, burst rays, and motion swoosh).
-- Frosted glass floating metrics bar delivering key SLA proof points:
-  - **99.97%** uptime
-  - **<200ms** tool call latency
-  - **30+** live production systems
+<p align="center">
+  <img src="public/screenshots/services-preview.png" alt="Services Catalog & Filters" width="100%" />
+</p>
 
-### 4. Capabilities Grid
-Modular 8-discipline engineering overview with high-contrast inverted hover states:
-1. **Autonomous Agents**: Multi-step systems with planning and self-verification.
-2. **Conversational AI**: Grounded multi-turn assistants with sub-150ms P95 latency.
-3. **Predictive ML**: Forecasting and anomaly detection delivering 2.3× ROI lift.
-4. **RAG & Knowledge**: Retrieval with verified citations and <1.2% hallucination rate.
-5. **Computer Vision**: Detection and OCR running at 60+ FPS throughput.
-6. **Evaluation Suites**: Benchmarks, drift monitoring, and CI/CD pipelines.
-7. **MLOps & Infra**: Multi-cloud K8s/Ray deployments with cost guardrails.
-8. **Custom Builds**: Bespoke architectures with 30-day handover guarantee.
+### 4. Production Engineering Deployments (`/work`)
+Documented production case studies across high-compliance domains (EdTech, GovTech, Healthcare HIPAA pipelines, and real-time vision OCR).
 
-### 5. Selected Production Work
-Curated enterprise deployments across EdTech, GovTech, Healthcare, Community, and Education.
+<p align="center">
+  <img src="public/screenshots/work-preview.png" alt="Selected Work & Case Studies" width="100%" />
+</p>
 
-### 6. Transparent Engagement Models
-- **Discovery sprint**: 2 weeks, fixed price, working prototype.
-- **Fixed-scope build**: 6–12 weeks, production system, weekly demos.
-- **Retained pod**: Ongoing dedicated senior AI engineering capacity.
+### 5. Studio Narrative & Engineering Standards (`/about`)
+Transparent breakdown of studio operating principles, track record, regional deployment compliance (EU, US, MENA), and IP ownership guarantees.
+
+<p align="center">
+  <img src="public/screenshots/about-preview.png" alt="About Studio Narrative" width="100%" />
+</p>
 
 ---
 
-## Project Structure
+## ⚡ Core Architectural Pillars
 
-```text
-├── app/
-│   ├── globals.css          # Design tokens, scrollbar styling, hover transitions
-│   ├── layout.tsx           # Google font integration, metadata, root layout
-│   ├── page.tsx             # Interactive landing page and components
-│   └── services/            # Deep-linked capabilities route
-│       └── page.tsx
-├── public/                  # Brand marks, 3D graphics, glow assets, and favicons
-├── next.config.mjs          # Next.js configuration
-├── postcss.config.mjs       # Tailwind CSS v4 PostCSS plugin setup
-├── tsconfig.json            # TypeScript compiler configuration
-└── package.json             # Dependencies and build scripts
-```
+### 🎨 1. Dynamic Accent Theme Engine
+Seamless global mood switching without layout flash, propagating CSS custom properties across all vector graphics and interface tokens:
+- **Neon Jade** (`#60FD60`) — High-energy studio green (default signature).
+- **Yellow Punk** (`#CEF302`) — Electric industrial yellow.
+- **Sunglow Gold** (`#ECB159`) — Warm editorial amber.
 
----
+### 📐 2. Tactile Physical Interface Design
+- **Floating Pill Navigation**: Frosted backdrop blur (`backdrop-blur-md`) with real-time accent border responses and interactive route popovers.
+- **Hairline Borders**: Ultra-refined 1px dividers (`rgba(253, 253, 248, 0.12)`) delivering crisp architectural structure without visual noise.
+- **Inverted `.fill-hover` States**: Interactive card transitions with high-contrast inverted typography upon user interaction.
+- **Hardware-Accelerated Diagrams**: Inline SVG systems featuring `.cap-flow`, `.cap-pulse`, and `.cap-seq` animations with automatic `@media (prefers-reduced-motion)` fallbacks.
 
-## Getting Started
-
-### Prerequisites
-- Node.js 18.18+ or 20+
-- npm, pnpm, or yarn
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Abdullah-Zafarr/Spiral-Labs-Revamp.git
-cd Spiral-Labs-Revamp
-
-# Install dependencies
-npm install
-```
-
-### Development
-
-Run the development server with Turbopack:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to view the site.
-
-### Production Build
-
-```bash
-npm run build
-npm run start
-```
+### 🧠 3. Mission-Critical Production Benchmarks
+Every engineering discipline is grounded in verified production metrics:
+- **Autonomous Agents**: Multi-step LangGraph / Claude systems with `<200ms` tool call latency and `94.7%` task success rate.
+- **Conversational AI**: Grounded streaming architectures with `<150ms` P95 latency and `96.2%` intent accuracy.
+- **Predictive ML**: Tabular & event stream models delivering `42%` MAE reduction and `2.3×` measured ROI lift.
+- **RAG & Knowledge**: Hybrid lexical/vector retrieval via `pgvector` with `<1.2%` bounded hallucination and `100%` page citations.
+- **Computer Vision**: Quantized INT8 edge & cloud models delivering `60+ FPS` throughput with `91.8%` mAP@50.
+- **CI Evaluation Suites**: Automated drift detection and golden dataset gating before every model release.
 
 ---
 
-## License & Engagements
+## 🗺️ Route Directory
 
-Every client engagement is delivered under mutual NDA. Code, weights, and model artifacts are work-for-hire, owned entirely by the client.
+| Route | Title | Description | Key Components |
+|---|---|---|---|
+| `/` | **Landing Page** | Flagship studio experience | `ThreeHeroCanvas`, `CapabilityDiagram`, `BuiltWithSection` |
+| `/services` | **Services Catalog** | Comprehensive 8-capability directory | Category filters, specification matrices, engagement models |
+| `/work` | **Production Work** | Enterprise client case studies | Architectural ledger cards, live SLA proof points |
+| `/about` | **Studio Narrative** | Philosophy, history, and team | 6 operating principles, 4-phase evolution timeline |
+| `/contact` | **Project Scoping** | Interactive scoping inquiry form | Query param preselection (`?service=...`), budget selector |
+| `/faq` | **Frequently Asked** | Honest technical & commercial answers | Categorized accordion with zero-fluff answers |
+| `/blog` | **Insights & Notes** | Technical deep dives & field notes | Architecture articles, system retrospectives |
+| `/join` | **Careers** | Senior engineering roles & culture | Density principles, open positions, technical bar |
