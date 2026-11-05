@@ -106,7 +106,7 @@ export default function BlogPage() {
 
       <main id="top">
         {/* HERO: full-bleed signature loud banner */}
-        <section className="on-loud relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[172px] sm:pt-[188px] lg:pt-[196px] text-[#050B09] transition-colors duration-300">
+        <section className="on-loud hero-viewport relative flex flex-col justify-between overflow-hidden bg-[var(--accent-loud)] pt-[140px] sm:pt-[152px] lg:pt-[164px] text-[#050B09] transition-colors duration-300">
           <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden="true" />
           
           <div className="relative mx-auto w-full max-w-[1440px] px-6 lg:px-10">
@@ -115,13 +115,13 @@ export default function BlogPage() {
               <LoopArrowTop className="w-20 h-24 lg:w-28 lg:h-32" />
             </div>
 
-            <h1 className="reveal-lines font-head text-[clamp(3.5rem,10.5vw,11rem)] leading-[0.88] font-extrabold tracking-[-0.055em]">
+            <h1 className="reveal-lines font-head text-[clamp(3.5rem,10vw,11rem)] leading-[1.02] font-extrabold tracking-[-0.055em]">
               <span className="brk">Insights &amp;</span>
               <br />
               <span className="brk">notes</span>
             </h1>
 
-            <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8 sm:mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="reveal reveal--blur delay-1 font-head max-w-[28ch] text-[clamp(1.25rem,2vw,1.75rem)] leading-[1.15] font-medium tracking-[-0.02em]">
                 Deep dives, field notes, and real lessons from operating AI systems in production
               </p>
@@ -144,7 +144,7 @@ export default function BlogPage() {
           </div>
 
           {/* Bottom Ticker Bar */}
-          <div className="reveal reveal--up delay-3 relative mt-12 lg:mt-16 border-t border-[#050B09]/25 pb-8 sm:pb-10">
+          <div className="reveal reveal--up delay-3 relative mt-8 sm:mt-10 lg:mt-12 border-t border-[#050B09]/25 pb-10 sm:pb-12 lg:pb-14">
             <dl className="mx-auto grid max-w-[1440px] grid-cols-3 px-6 lg:px-10">
               {[
                 ["6", "production notes"],
