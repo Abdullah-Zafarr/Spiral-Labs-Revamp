@@ -23,8 +23,11 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+import { AccentProvider } from "@/components/AccentContext";
+import { ScrollAnimations } from "@/components/ScrollAnimations";
+
 export const metadata: Metadata = {
-  title: "Capabilities — Spiral Lab",
+  title: "Spiral Lab | Senior AI Engineering Studio",
   description:
     "Spiral Lab is a senior AI engineering studio. Production AI systems, shipped and kept live.",
 };
@@ -38,7 +41,10 @@ export default function RootLayout({
       className={`${display.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen bg-[#050B09] text-[#FDFDF8] antialiased">
-        {children}
+        <AccentProvider>
+          <ScrollAnimations />
+          {children}
+        </AccentProvider>
       </body>
     </html>
   );
