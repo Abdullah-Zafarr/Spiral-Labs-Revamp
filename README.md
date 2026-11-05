@@ -11,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Turbopack](https://img.shields.io/badge/Turbopack-Enabled-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://turbo.build/pack)
-[![Uptime SLA](https://img.shields.io/badge/Production%20SLA-99.97%25-60FD60?style=for-the-badge&labelColor=050B09)](https://github.com/Abdullah-Zafarr/Spiral-Labs-Revamp)
+[![Production SLA](https://img.shields.io/badge/Production%20SLA-99.97%25-60FD60?style=for-the-badge&labelColor=050B09)](https://github.com/Abdullah-Zafarr/Spiral-Labs-Revamp)
 
 </div>
 
@@ -93,3 +93,105 @@ Every engineering discipline is grounded in verified production metrics:
 | `/faq` | **Frequently Asked** | Honest technical & commercial answers | Categorized accordion with zero-fluff answers |
 | `/blog` | **Insights & Notes** | Technical deep dives & field notes | Architecture articles, system retrospectives |
 | `/join` | **Careers** | Senior engineering roles & culture | Density principles, open positions, technical bar |
+
+---
+
+## 🛠️ Tech Stack & Engineering Standards
+
+- **Core Framework**: [Next.js 16](https://nextjs.org/) (Turbopack, App Router, React Server Components)
+- **UI Engine**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with pure CSS `@theme` variables
+- **3D Graphics**: [Three.js](https://threejs.org/) with hardware-accelerated canvas and radial masking
+- **Typography**: [Inter Tight](https://fonts.google.com/specimen/Inter+Tight), [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via `next/font/google`
+- **Icons & Graphics**: Handcrafted SVG vector illustrations, custom path animations, and Lucide React
+- **Quality & Types**: Strict TypeScript 5 with zero `any` emissions
+
+---
+
+## 📁 Repository Structure
+
+```text
+spiral-labs-revamp/
+├── app/
+│   ├── about/               # /about — Studio philosophy, team & track record
+│   ├── blog/                # /blog — Production engineering notes & insights
+│   ├── contact/             # /contact — Project scoping & intake interface
+│   ├── faq/                 # /faq — Technical, commercial & governance FAQ
+│   ├── join/                # /join — Senior engineering career opportunities
+│   ├── services/            # /services — Full interactive capability catalog
+│   ├── work/                # /work — Enterprise production case studies
+│   ├── globals.css          # Design tokens, theme variables & animation keyframes
+│   ├── layout.tsx           # Root HTML, Google Fonts & viewport metadata
+│   └── page.tsx             # Flagship homepage & 3D hero experience
+├── components/
+│   ├── BuiltWithSection.tsx # Technology stack & framework showcase
+│   ├── CapabilityDiagram.tsx# Hardware-accelerated SVG interactive diagrams
+│   ├── Footer.tsx           # Global studio footer, office details & socials
+│   ├── Header.tsx           # Floating pill navigation & dynamic accent switcher
+│   └── ThreeHeroCanvas.tsx  # Interactive 3D Three.js WebGL canvas
+├── public/
+│   ├── screenshots/         # High-resolution README & documentation previews
+│   └── spirallab-mark-dark.png # Studio brand mark
+├── next.config.mjs          # Next.js 16 compiler & experimental options
+├── package.json             # Scripts & dependencies
+├── postcss.config.mjs       # Tailwind CSS v4 PostCSS plugin setup
+└── tsconfig.json            # Strict TypeScript configuration
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js**: `18.18.0` or higher (`20.x` or `22.x` recommended)
+- **Package Manager**: `npm`, `pnpm`, or `yarn`
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Abdullah-Zafarr/Spiral-Labs-Revamp.git
+cd Spiral-Labs-Revamp
+
+# Install dependencies
+npm install
+```
+
+### Local Development
+
+Launch the Turbopack development server:
+
+```bash
+npm run dev
+```
+
+Visit [http://localhost:3000](http://localhost:3000) to view the live local experience.
+
+### Production Build & Verification
+
+```bash
+# Run production build and static analysis
+npm run build
+
+# Start local production server
+npm run start
+```
+
+---
+
+## 🔒 Commercial Models & IP Ownership
+
+Every client engagement is delivered under mutual NDA:
+- **100% Work For Hire**: All code, custom weights, prompts, and runbook artifacts are owned completely by the client.
+- **Fixed Scope & Timeline**: Discovery sprint (2 weeks), Fixed-scope build (6–12 weeks), or Retained engineering pod. Weekly demos, zero surprise billing.
+- **Enterprise Compliance**: Built with SOC 2 Type II, ISO 42001, and HIPAA compliance readiness.
+
+---
+
+## 📍 Studio Offices
+
+- **USA**: 30 N Gould St #34523, Sheridan, WY 82801 · `+1 (307) 000-0000`
+- **Pakistan**: Lahore, Punjab, Pakistan · `+92 304 548 0586`
+- **Inquiries**: [work.jawwadhussain@gmail.com](mailto:work.jawwadhussain@gmail.com)
+- **Socials**: [LinkedIn](https://www.linkedin.com/company/spiral-lab1/) · [X (@spirallab1)](https://x.com/spirallab1) · [Instagram](https://www.instagram.com/spirallab.official/) · [Facebook](https://www.facebook.com/profile.php?id=61579846557371)
