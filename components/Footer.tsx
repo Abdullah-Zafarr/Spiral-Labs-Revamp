@@ -7,37 +7,78 @@ export function Footer() {
   return (
     <footer id="footer" className="overflow-hidden bg-[#050B09] pt-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[rgba(253,253,248,0.14)] pb-14 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-y-10 border-b border-[rgba(253,253,248,0.14)] pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
           <div>
-            <h3 className="text-[13px] font-mono-x text-[#94A39C]">Studio</h3>
-            <p className="mt-3 text-[16px] leading-[1.5]">Lahore, Punjab, Pakistan</p>
-            <a href="tel:+923045480586" className="font-mono-x mt-1 block text-[14px] text-[#94A39C] hover:text-[var(--accent-loud)]">
+            <div className="flex items-center gap-2">
+              <span className="font-head text-[16px] font-semibold text-[#FDFDF8]">Pakistan</span>
+              <span className="text-[13px] text-[#94A39C]">(Studio)</span>
+              <svg className="h-3.5 w-5 shrink-0 rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]" viewBox="0 0 30 20" role="img" aria-label="Pakistan flag">
+                <rect width="30" height="20" fill="#01411C" />
+                <rect width="7.5" height="20" fill="#fff" />
+                <circle cx="18.4" cy="10" r="4.6" fill="#fff" />
+                <circle cx="20" cy="9" r="4" fill="#01411C" />
+                <path d="M22.3 7.1l.55 1.62 1.72.02-1.38 1.02.5 1.64-1.39-.98-1.39.98.5-1.64-1.38-1.02 1.72-.02z" fill="#fff" />
+              </svg>
+            </div>
+            <p className="mt-2.5 text-[15px] leading-[1.5] text-[#CED5D0]">Lahore, Punjab, Pakistan</p>
+            <a href="tel:+923045480586" className="font-mono-x mt-1.5 inline-block text-[14px] text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
               +92 304 548 0586
             </a>
           </div>
+
           <div>
-            <h3 className="text-[13px] font-mono-x text-[#94A39C]">Office</h3>
-            <p className="mt-3 text-[16px] leading-[1.5]">30 N Gould St #34523, Sheridan, WY 82801</p>
-            <a href="tel:+13070000000" className="font-mono-x mt-1 block text-[14px] text-[#94A39C] hover:text-[var(--accent-loud)]">
-              +1 (307) 000 0000
+            <div className="flex items-center gap-2">
+              <span className="font-head text-[16px] font-semibold text-[#FDFDF8]">USA</span>
+              <span className="text-[13px] text-[#94A39C]">(Office)</span>
+              <svg className="h-3.5 w-5 shrink-0 rounded-[2px] shadow-[0_0_0_1px_rgba(255,255,255,0.14)]" viewBox="0 0 30 20" role="img" aria-label="USA flag">
+                <rect width="30" height="20" fill="#fff" />
+                <g fill="#B22234">
+                  <rect y="0" width="30" height="1.54" />
+                  <rect y="3.08" width="30" height="1.54" />
+                  <rect y="6.15" width="30" height="1.54" />
+                  <rect y="9.23" width="30" height="1.54" />
+                  <rect y="12.31" width="30" height="1.54" />
+                  <rect y="15.38" width="30" height="1.54" />
+                  <rect y="18.46" width="30" height="1.54" />
+                </g>
+                <rect width="12" height="10.77" fill="#3C3B6E" />
+                <g fill="#fff">
+                  <circle cx="1.6" cy="1.5" r="0.55" /><circle cx="3.7" cy="1.5" r="0.55" /><circle cx="5.8" cy="1.5" r="0.55" /><circle cx="7.9" cy="1.5" r="0.55" /><circle cx="10" cy="1.5" r="0.55" />
+                  <circle cx="1.6" cy="4.1" r="0.55" /><circle cx="3.7" cy="4.1" r="0.55" /><circle cx="5.8" cy="4.1" r="0.55" /><circle cx="7.9" cy="4.1" r="0.55" /><circle cx="10" cy="4.1" r="0.55" />
+                  <circle cx="1.6" cy="6.7" r="0.55" /><circle cx="3.7" cy="6.7" r="0.55" /><circle cx="5.8" cy="6.7" r="0.55" /><circle cx="7.9" cy="6.7" r="0.55" /><circle cx="10" cy="6.7" r="0.55" />
+                  <circle cx="1.6" cy="9.3" r="0.55" /><circle cx="3.7" cy="9.3" r="0.55" /><circle cx="5.8" cy="9.3" r="0.55" /><circle cx="7.9" cy="9.3" r="0.55" /><circle cx="10" cy="9.3" r="0.55" />
+                </g>
+              </svg>
+            </div>
+            <p className="mt-2.5 text-[15px] leading-[1.5] text-[#CED5D0]">30 N Gould St #34523, Sheridan, WY 82801</p>
+            <a href="tel:+13070000000" className="font-mono-x mt-1.5 inline-block text-[14px] text-[#94A39C] transition-colors duration-150 hover:text-[var(--accent-loud)]">
+              +1 (307) 000-0000
             </a>
           </div>
-          <div>
-            <h3 className="text-[13px] font-mono-x text-[#94A39C]">Hours</h3>
-            <p className="mt-3 text-[16px] leading-[1.5]">Monday to Friday, 10:00am to 7:00pm PKT</p>
-            <p className="mt-1 text-[14px] text-[#94A39C]">Reply within 24 hours</p>
+
+          <div className="space-y-5">
+            <div>
+              <h3 className="text-[12px] font-mono-x uppercase tracking-wider text-[#94A39C]">Working hours</h3>
+              <p className="mt-1.5 text-[15px] font-medium leading-[1.4] text-[#FDFDF8]">Mon – Fri · 10:00a – 7:00p PKT</p>
+              <p className="mt-1 text-[13px] leading-[1.4] text-[#94A39C]">UTC+5 · overlaps EU mornings &amp; US evenings</p>
+            </div>
+            <div>
+              <h3 className="text-[12px] font-mono-x uppercase tracking-wider text-[#94A39C]">Response time</h3>
+              <p className="mt-1 text-[14px] text-[#CED5D0]">Within 24 hours · weekdays</p>
+            </div>
           </div>
+
           <div>
-            <h3 className="text-[13px] font-mono-x text-[#94A39C]">Write to us</h3>
+            <h3 className="text-[12px] font-mono-x uppercase tracking-wider text-[#94A39C]">Write to us</h3>
             <a
               href="mailto:work.jawwadhussain@gmail.com"
-              className="mt-3 inline-block text-[16px] break-all underline decoration-[var(--accent-loud)] decoration-2 underline-offset-4 hover:text-[var(--accent-loud)]"
+              className="mt-1.5 inline-block text-[16px] font-medium break-all underline decoration-[var(--accent-loud)] decoration-2 underline-offset-4 transition-colors duration-150 hover:text-[var(--accent-loud)]"
             >
               work.jawwadhussain@gmail.com
             </a>
-            <div className="mt-4 flex items-center gap-2">
+            <div className="mt-5 flex items-center gap-2">
               <a
-                href="https://www.linkedin.com/company/spiral-lab1/posts/"
+                href="https://www.linkedin.com/company/spiral-lab1/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -48,7 +89,7 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://x.com"
+                href="https://x.com/spirallab1"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (formerly Twitter)"
@@ -59,7 +100,7 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/profile.php?id=61579846557371"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -70,7 +111,7 @@ export function Footer() {
                 </svg>
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/spirallab.official/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
