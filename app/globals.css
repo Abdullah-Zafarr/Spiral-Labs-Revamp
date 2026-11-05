@@ -435,3 +435,21 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Capability cards: motion plays on hover and focus, draw-in once on reveal */
+.cap-in { animation: capIn 420ms var(--ease-out) both; }
+@keyframes capIn { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+.cap-card svg * { transform-box: fill-box; transform-origin: center; }
+.cap-draw { stroke-dasharray: 320; stroke-dashoffset: 320; transition: stroke-dashoffset 1.1s var(--ease-out) 0.3s; }
+.cap-card.is-visible .cap-draw { stroke-dashoffset: 0; }
+.cap-card:hover .cap-flow { animation: capFlow 1s linear infinite; }
+.cap-card:hover .cap-pulse { animation: capPulse 1.6s ease-in-out infinite; }
+.cap-card:hover .cap-seq { animation: capSeq 2.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.28s); }
+.cap-card:hover .cap-scan { animation: capScan 2.2s ease-in-out infinite; }
+@keyframes capFlow { to { stroke-dashoffset: -18; } }
+@keyframes capPulse { 50% { transform: scale(1.08); } }
+@keyframes capSeq { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } }
+@keyframes capScan { 0%, 100% { transform: translateX(-26px); } 50% { transform: translateX(22px); } }
+@media (prefers-reduced-motion: reduce) {
+  .cap-draw { stroke-dashoffset: 0 !important; transition: none !important; }
+}
